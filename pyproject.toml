@@ -1,8 +1,8 @@
 [project]
 name = "dbt-snowflake-terraform"
 version = "0.1.0"
-requires-python = ">=3.15"
+requires-python = ">=3.12,<3.14"
 dependencies = [
-    "dbt-core>=1.12.8",
+    "dbt-core>=1.10,<1.11",
     "dbt-duckdb>=1.11.1",
 ]
