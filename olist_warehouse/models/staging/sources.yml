@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: olist
     meta:
-      external_location: "data/{name}.csv"
+      external_location: "seeds/{name}.csv"
     tables:
       - name: olist_orders_dataset
       - name: olist_order_items_dataset
