@@ -35,3 +35,6 @@ models:
       +materialized: view
     marts:
       +materialized: table
+seeds: # 
+  olist_warehouse:
+    +enabled: false
