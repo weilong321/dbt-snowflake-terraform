@@ -2,8 +2,13 @@ version: 2
 
 sources:
   - name: olist
-    meta:
-      external_location: "seeds/{name}.csv"
+    database: dbt-snowflake-terraform
+    schema: dbt_mchen
+    quoting:
+      database: true
+    config:
+      meta:
+        external_location: "seeds/{name}.csv"
     tables:
       - name: olist_orders_dataset
       - name: olist_order_items_dataset
