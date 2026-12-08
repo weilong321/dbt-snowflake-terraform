@@ -1,3 +1,7 @@
 # dbt-snowflake-terraform
 
-<img width="1683" height="761" alt="image" src="https://github.com/user-attachments/assets/b757cc5f-ac16-4ff6-a17e-b15a85819230" />
+---
+
+## Lineage Graph
+
+<img width="944" height="810" alt="image" src="https://github.com/user-attachments/assets/cad122f8-5e0c-4b58-8677-3793eb1f3ec1" />
