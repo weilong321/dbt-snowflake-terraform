@@ -1,7 +1,0 @@
-olist_warehouse:
-  target: dev
-  outputs:
-    dev:
-      type: duckdb
-      path: olist.duckdb
-      threads: 8
