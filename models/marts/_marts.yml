@@ -28,22 +28,26 @@ models:
       - name: customer_key
         data_tests:
           - relationships:
-              to: ref('dim_customers')
-              field: customer_unique_id
+              arguments:
+                to: ref('dim_customers')
+                field: customer_unique_id
       - name: product_id
         data_tests:
           - relationships:
-              to: ref('dim_products')
-              field: product_id
+              arguments:
+                to: ref('dim_products')
+                field: product_id
       - name: seller_id
         data_tests:
           - relationships:
-              to: ref('dim_sellers')
-              field: seller_id
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
       - name: purchase_date
         data_tests:
           - relationships:
-              to: ref('dim_date')
-              field: date_day
+              arguments:
+                to: ref('dim_date')
+                field: date_day
       - name: price
         data_tests: [not_null]
