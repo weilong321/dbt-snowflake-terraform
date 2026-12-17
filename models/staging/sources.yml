@@ -2,8 +2,8 @@ version: 2
 
 sources:
   - name: olist
-    database: dbt-snowflake-terraform
-    schema: dbt_mchen
+    database: "{{ target.database }}"
+    schema: "{{ 'dbt_mchen' if target.name in ['default','dev'] else 'RAW' }}"
     quoting:
       database: true
     tables:
