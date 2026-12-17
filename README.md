@@ -40,32 +40,3 @@ macros/              generate_schema_name (routes prod models to STAGING / MARTS
 olist_warehouse/     load_raw.py, which loads the CSVs into RAW
 profiles.yml         ci and prod Snowflake targets (environment variables only)
 ```
- 
-## Reproduce
- 
-Prerequisites: a Snowflake trial account, Terraform, a free HCP Terraform account, `uv` and Python 3.12.
- 
-1. In Snowflake, create a `TERRAFORM_SVC` service user with an RSA public key and the `SYSADMIN` and `SECURITYADMIN` roles.
-2. Create `terraform/terraform.tfvars` with `organization_name`, `account_name` and `private_key_path`. Set your HCP organization in `terraform/versions.tf`. Then run `terraform init` and `terraform apply` from `terraform/`.
-3. Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) into `olist_warehouse/seeds/`. Set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER` and `SNOWFLAKE_PASSWORD`, then run:
-   ```
-   uv run --with snowflake-connector-python python olist_warehouse/load_raw.py
-   ```
-4. Save the dbt key outside the repo with `terraform output -raw dbt_private_key`. Set `SNOWFLAKE_ACCOUNT` and `SNOWFLAKE_PRIVATE_KEY_PATH`, then run:
-   ```
-   uv run dbt build --target prod --exclude resource_type:seed
-   ```
- 
-GitHub secrets used by the workflows: `SNOWFLAKE_ORG`, `SNOWFLAKE_ACCOUNT_NAME`, `TF_API_TOKEN`, `TF_SNOWFLAKE_PRIVATE_KEY`, `DBT_PRIVATE_KEY`.
- 
-## Trade-offs
- 
-- One environment on a trial account, with small data.
-- `TERRAFORM_SVC` has broad roles for simplicity. Production would use least privilege.
-- Terraform generates the dbt key pair, so the private key sits in state (encrypted by HCP Terraform). Production would keep keys in a secrets manager.
-- The `CI` schema is shared, so concurrent PRs could overwrite each other. Production would use a schema per PR or a zero-copy clone.
-- Not included: incremental models, snapshots, masking policies and resource monitors.
- 
-## Data
- 
-[Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed CC BY-NC-SA 4.0. The data is not included in this repository.
