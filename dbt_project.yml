@@ -38,8 +38,10 @@ models:
     +static_analysis: strict
     staging:
       +materialized: view
+      +schema: staging
     marts:
       +materialized: table
+      +schema: marts
 seeds: # 
   olist_warehouse:
     +enabled: false
