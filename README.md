@@ -40,3 +40,4 @@ macros/              generate_schema_name (routes prod models to STAGING / MARTS
 olist_warehouse/     load_raw.py, which loads the CSVs into RAW
 profiles.yml         ci and prod Snowflake targets (environment variables only)
 ```
+
