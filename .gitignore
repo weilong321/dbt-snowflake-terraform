@@ -260,3 +260,15 @@ dbt_packages/
 logs/
 # end dbt Cloud content
 dbt_internal_packages/
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.p8
+*.pub
+logs/
+target/
+*.duckdb
+*.csv
+.venv/

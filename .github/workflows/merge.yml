@@ -1,0 +1,40 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    env:
+      TF_TOKEN_app_terraform_io: ${{ secrets.TF_API_TOKEN }}
+      TF_VAR_organization_name: ${{ secrets.SNOWFLAKE_ORG }}
+      TF_VAR_account_name: ${{ secrets.SNOWFLAKE_ACCOUNT_NAME }}
+      TF_VAR_private_key_path: /tmp/tf_key.p8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Write Terraform key
+        env:
+          KEY: ${{ secrets.TF_SNOWFLAKE_PRIVATE_KEY }}
+        run: printf '%s\n' "$KEY" > /tmp/tf_key.p8
+      - run: terraform init -input=false
+        working-directory: terraform
+      - run: terraform apply -auto-approve -input=false
+        working-directory: terraform
+
+  dbt:
+    needs: terraform
+    runs-on: ubuntu-latest
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ORG }}-${{ secrets.SNOWFLAKE_ACCOUNT_NAME }}
+      SNOWFLAKE_PRIVATE_KEY_PATH: /tmp/dbt_key.p8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - name: Write dbt key
+        env:
+          KEY: ${{ secrets.DBT_PRIVATE_KEY }}
+        run: printf '%s\n' "$KEY" > /tmp/dbt_key.p8
+      - run: uv run dbt build --target prod --exclude resource_type:seed
