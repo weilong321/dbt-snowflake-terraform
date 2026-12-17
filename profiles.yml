@@ -1,0 +1,23 @@
+olist_warehouse:
+  target: ci
+  outputs:
+    ci:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: DBT_PROD_SVC
+      role: DBT_PROD_ROLE
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      database: OLIST_PROD
+      warehouse: OLIST_PROD_WH
+      schema: CI
+      threads: 4
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: DBT_PROD_SVC
+      role: DBT_PROD_ROLE
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      database: OLIST_PROD
+      warehouse: OLIST_PROD_WH
+      schema: ANALYTICS
+      threads: 4
